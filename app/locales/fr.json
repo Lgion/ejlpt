@@ -1,0 +1,94 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "practice": "Pratique",
+    "exam": "Examen",
+    "admin": "Admin",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "signOut": "Se déconnecter",
+    "openMenu": "Ouvrir le menu de navigation"
+  },
+  "home": {
+    "title": "Simulateur JLPT",
+    "subtitle": "Préparez-vous aux examens JLPT avec notre simulateur complet",
+    "description": "Testez vos connaissances en japonais avec des exercices authentiques pour tous les niveaux N5 à N1",
+    "selectLevel": "Choisissez votre niveau",
+    "startPractice": "Commencer la pratique",
+    "takeExam": "Passer l'examen",
+    "viewProgress": "Voir les progrès"
+  },
+  "practice": {
+    "title": "Pratique libre",
+    "subtitle": "Entraînez-vous à votre rythme",
+    "selectLevel": "Niveau JLPT",
+    "selectType": "Type d'exercice",
+    "noExerciseAvailable": "Aucun exercice disponible pour {level} - {type}",
+    "retry": "Réessayer",
+    "submit": "Valider",
+    "nextExercise": "Exercice suivant",
+    "correct": "Correct !",
+    "incorrect": "Incorrect",
+    "explanation": "Explication",
+    "backToHome": "Retour à l'accueil",
+    "statistics": "Statistiques",
+    "correctAnswers": "Bonnes réponses",
+    "totalQuestions": "Questions totales",
+    "currentStreak": "Série actuelle"
+  },
+  "exerciseTypes": {
+    "VOCABULARY": "Vocabulaire",
+    "GRAMMAR": "Grammaire",
+    "READING": "Lecture",
+    "LISTENING": "Écoute",
+    "KANJI": "Kanji"
+  },
+  "levels": {
+    "N5": "N5 - Débutant",
+    "N4": "N4 - Élémentaire",
+    "N3": "N3 - Intermédiaire",
+    "N2": "N2 - Avancé",
+    "N1": "N1 - Expert"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "warning": "Attention",
+    "info": "Information",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Sauvegarder",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "sort": "Trier",
+    "reset": "Réinitialiser"
+  },
+  "auth": {
+    "welcome": "Bienvenue",
+    "signInTitle": "Connexion",
+    "signUpTitle": "Inscription",
+    "signInDescription": "Connectez-vous pour accéder à vos progrès",
+    "signUpDescription": "Créez un compte pour suivre vos progrès"
+  },
+  "admin": {
+    "title": "Administration",
+    "exercises": "Exercices",
+    "users": "Utilisateurs",
+    "statistics": "Statistiques",
+    "addExercise": "Ajouter un exercice",
+    "generateExercise": "Générer avec IA"
+  },
+  "toast": {
+    "exerciseCompleted": "Exercice terminé !",
+    "progressSaved": "Progrès sauvegardé",
+    "errorOccurred": "Une erreur s'est produite",
+    "dataLoaded": "Données chargées"
+  }
+}

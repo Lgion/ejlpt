@@ -1,0 +1,124 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for Clerk integration
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  firstName String?
+  lastName  String?
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // User progress and results
+  examResults ExamResult[]
+  userProgress UserProgress[]
+
+  @@map("users")
+}
+
+// JLPT levels (String instead of enum for SQLite)
+// Valid values: "N5", "N4", "N3", "N2", "N1"
+
+// Exercise types (String instead of enum for SQLite)
+// Valid values: "VOCABULARY", "GRAMMAR", "READING", "LISTENING", "KANJI"
+
+// Exercise model
+model Exercise {
+  id          String       @id @default(cuid())
+  level       String       // JLPT level: N5, N4, N3, N2, N1
+  type        String       // Exercise type: VOCABULARY, GRAMMAR, READING, LISTENING, KANJI
+  question    String
+  options     String       // JSON string of options array
+  correctAnswer String
+  explanation String?
+  tags        String       // JSON string of tags array
+  difficulty  Int          @default(1) // 1-5 scale
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  createdBy   String?      // Admin who created it
+
+  // Relations
+  solutions   Solution[]
+  translations Translation[]
+  examResults ExamResult[]
+
+  @@map("exercises")
+}
+
+// Solutions for exercises
+model Solution {
+  id         String   @id @default(cuid())
+  exerciseId String
+  solution   String
+  explanation String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("solutions")
+}
+
+// Translation system
+model Translation {
+  id         String   @id @default(cuid())
+  exerciseId String?
+  originalText String
+  translatedText String
+  language   String   @default("en") // Target language
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  exercise Exercise? @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("translations")
+}
+
+// Exam results
+model ExamResult {
+  id         String    @id @default(cuid())
+  userId     String
+  exerciseId String
+  level      String       // JLPT level: N5, N4, N3, N2, N1
+  type       String       // Exercise type: VOCABULARY, GRAMMAR, READING, LISTENING, KANJI
+  isCorrect  Boolean
+  timeSpent  Int?      // Time in seconds
+  createdAt  DateTime  @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("exam_results")
+}
+
+// User progress tracking
+model UserProgress {
+  id        String    @id @default(cuid())
+  userId    String
+  level     String       // JLPT level: N5, N4, N3, N2, N1
+  type      String       // Exercise type: VOCABULARY, GRAMMAR, READING, LISTENING, KANJI
+  completed Int       @default(0)
+  correct   Int       @default(0)
+  total     Int       @default(0)
+  updatedAt DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, level, type])
+  @@map("user_progress")
+}

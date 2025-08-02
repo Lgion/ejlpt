@@ -1,0 +1,94 @@
+{
+  "navigation": {
+    "home": "Home",
+    "practice": "Practice",
+    "exam": "Exam",
+    "admin": "Admin",
+    "profile": "Profile",
+    "settings": "Settings",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "openMenu": "Open navigation menu"
+  },
+  "home": {
+    "title": "JLPT Simulator",
+    "subtitle": "Prepare for JLPT exams with our comprehensive simulator",
+    "description": "Test your Japanese knowledge with authentic exercises for all levels N5 to N1",
+    "selectLevel": "Choose your level",
+    "startPractice": "Start Practice",
+    "takeExam": "Take Exam",
+    "viewProgress": "View Progress"
+  },
+  "practice": {
+    "title": "Free Practice",
+    "subtitle": "Train at your own pace",
+    "selectLevel": "JLPT Level",
+    "selectType": "Exercise Type",
+    "noExerciseAvailable": "No exercise available for {level} - {type}",
+    "retry": "Retry",
+    "submit": "Submit",
+    "nextExercise": "Next Exercise",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "explanation": "Explanation",
+    "backToHome": "Back to Home",
+    "statistics": "Statistics",
+    "correctAnswers": "Correct Answers",
+    "totalQuestions": "Total Questions",
+    "currentStreak": "Current Streak"
+  },
+  "exerciseTypes": {
+    "VOCABULARY": "Vocabulary",
+    "GRAMMAR": "Grammar",
+    "READING": "Reading",
+    "LISTENING": "Listening",
+    "KANJI": "Kanji"
+  },
+  "levels": {
+    "N5": "N5 - Beginner",
+    "N4": "N4 - Elementary",
+    "N3": "N3 - Intermediate",
+    "N2": "N2 - Advanced",
+    "N1": "N1 - Expert"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "reset": "Reset"
+  },
+  "auth": {
+    "welcome": "Welcome",
+    "signInTitle": "Sign In",
+    "signUpTitle": "Sign Up",
+    "signInDescription": "Sign in to access your progress",
+    "signUpDescription": "Create an account to track your progress"
+  },
+  "admin": {
+    "title": "Administration",
+    "exercises": "Exercises",
+    "users": "Users",
+    "statistics": "Statistics",
+    "addExercise": "Add Exercise",
+    "generateExercise": "Generate with AI"
+  },
+  "toast": {
+    "exerciseCompleted": "Exercise completed!",
+    "progressSaved": "Progress saved",
+    "errorOccurred": "An error occurred",
+    "dataLoaded": "Data loaded"
+  }
+}
